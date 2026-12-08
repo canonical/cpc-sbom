@@ -29,6 +29,9 @@ parts:
             - libpython3.10-stdlib
             - python3.10-minimal
             - python3.10-venv
+            # python3.10 >= 3.10.12-1~22.04.19 needs libexpat1 >= 2.4.7-1ubuntu0.12 (XML_SetHashSalt16Bytes),
+            # which is newer than core22's, so bundle it until core22 ships it
+            - libexpat1
         override-pull: |
             craftctl default
             DATE="$(date +%Y.%m.%d)"
